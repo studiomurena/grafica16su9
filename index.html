@@ -22,8 +22,7 @@
                 radial-gradient(1px 1px at 90px 80px, #fff, rgba(0,0,0,0)),
                 radial-gradient(2px 2px at 150px 150px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
                 radial-gradient(1px 1px at 250px 60px, #fff, rgba(0,0,0,0)),
-                radial-gradient(1px 1px at 320px 120px, #fff, rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 400px 200px, rgba(255,255,255,0.6), rgba(0,0,0,0));
+                radial-gradient(1px 1px at 320px 120px, #fff, rgba(0,0,0,0));
             background-size: 500px 500px;
             display: flex;
             justify-content: center;
@@ -33,10 +32,14 @@
             user-select: none;
         }
 
-        /* --- CONTENITORE 16:9 CENTRALE --- */
+        /* --- CONTENITORE 16:9 SICURO --- */
         .fb-event-poster {
-            width: 96vw; /* Sfruttiamo la larghezza */
-            aspect-ratio: 16 / 9; /* PROPORZIONE ESATTA 16:9 */
+            /* Impedisce che esca dallo schermo e venga tagliato */
+            max-width: 94vw; 
+            max-height: 90vh;
+            aspect-ratio: 16 / 9; 
+            width: 100%; /* Si espande fino ai limiti sopra */
+            
             background-color: var(--teal);
             position: relative;
             display: flex;
@@ -73,35 +76,35 @@
             100% { opacity: 0.99; }
         }
 
-        /* --- CONTENUTO DESKTOP --- */
+        /* --- DESKTOP --- */
         .desktop {
             flex-grow: 1;
             position: relative;
-            padding: 30px;
+            padding: 2% 4%;
             z-index: 10;
         }
 
         .icons-container {
             display: flex;
             flex-direction: column;
-            gap: 35px;
-            width: 100px;
+            gap: 20px;
+            width: 80px;
         }
 
         .icon {
             text-align: center;
             color: white;
-            font-size: 14px;
+            font-size: 12px;
             text-shadow: 1px 1px #000;
         }
 
         .icon-art {
-            font-size: 42px;
-            margin-bottom: 6px;
+            font-size: 32px;
+            margin-bottom: 4px;
             display: block;
         }
 
-        /* --- FINESTRA DI WARNING (OTTIMIZZATA 16:9) --- */
+        /* --- FINESTRA --- */
         .window {
             position: absolute;
             top: 50%;
@@ -111,123 +114,96 @@
             border: 3px solid;
             border-color: #fff #555 #555 #fff;
             box-shadow: 6px 6px 0 #000;
-            width: 55%; /* Più compatta orizzontalmente per il 16:9 */
-            max-width: 600px;
+            width: 50%;
+            min-width: 400px;
             padding: 3px;
         }
 
         .title-bar {
             background: var(--win-blue);
             color: white;
-            padding: 6px 12px;
+            padding: 4px 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .title-text {
-            font-size: 18px;
-            letter-spacing: 1px;
-        }
-
-        .btn-close {
-            background: var(--win-gray);
-            border: 2px solid;
-            border-color: #fff #555 #555 #fff;
-            color: black;
-            font-weight: bold;
-            padding: 0 8px;
-            font-size: 16px;
-        }
-
         .content {
-            padding: 40px 20px;
+            padding: 25px 15px;
             text-align: center;
             border: 3px solid;
             border-color: #555 #fff #fff #555;
             margin: 2px;
         }
 
-        /* --- BOX BIANCO TITOLO --- */
         .info-box {
             background: #fff;
             border: 3px solid;
             border-color: #555 #fff #fff #555;
-            padding: 20px 10px;
-            margin-bottom: 25px;
+            padding: 15px 10px;
+            margin-bottom: 20px;
         }
 
         .main-title {
-            font-size: 38px;
+            font-size: 30px;
             margin: 0;
             color: #000;
-            letter-spacing: -1px;
         }
 
         .sub-title {
-            font-size: 16px;
-            margin-bottom: 20px;
+            font-size: 14px;
+            margin-bottom: 15px;
             color: #000;
         }
 
         .details-text {
-            font-size: 22px;
+            font-size: 18px;
             font-weight: bold;
             color: #000;
-            margin-bottom: 12px;
-        }
-
-        .btn-ok {
-            background: var(--win-gray);
-            border: 3px solid;
-            border-color: #fff #555 #555 #fff;
-            padding: 10px 45px;
-            font-family: inherit;
-            font-size: 20px;
-            box-shadow: 2px 2px 0 #000;
-            margin-top: 20px;
+            margin-bottom: 8px;
         }
 
         /* --- TASKBAR --- */
         .taskbar {
-            height: 50px;
+            height: 40px;
             background: var(--win-gray);
             border-top: 3px solid #fff;
             display: flex;
             align-items: center;
-            padding: 0 12px;
+            padding: 0 8px;
             z-index: 10;
+            flex-shrink: 0; /* Impedisce alla taskbar di rimpicciolirsi */
         }
 
         .start-btn {
             background: var(--win-gray);
             border: 3px solid;
             border-color: #fff #555 #555 #fff;
-            padding: 5px 15px;
-            font-size: 20px;
+            padding: 2px 10px;
+            font-size: 16px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 5px;
             box-shadow: 2px 2px 0 #000;
         }
 
         .task-slot {
-            margin: 0 15px;
+            margin: 0 10px;
             border: 3px solid;
             border-color: #555 #fff #fff #555;
             flex-grow: 1;
-            height: 34px;
+            height: 28px;
             display: flex;
             align-items: center;
-            padding-left: 15px;
-            font-size: 18px;
+            padding-left: 10px;
+            font-size: 14px;
         }
 
         .clock {
             border: 3px solid;
             border-color: #555 #fff #fff #555;
-            padding: 5px 15px;
-            font-size: 18px;
+            padding: 2px 10px;
+            font-size: 14px;
         }
     </style>
 </head>
@@ -244,20 +220,17 @@
 
             <div class="window">
                 <div class="title-bar">
-                    <span class="title-text">⚠️ WARNING: HOT_MUSIC.EXE</span>
-                    <span class="btn-close">X</span>
+                    <span style="font-size: 14px;">⚠️ WARNING: HOT_MUSIC.EXE</span>
+                    <span style="border:1px solid #fff; padding:0 3px;">X</span>
                 </div>
                 <div class="content">
-                    
                     <div class="info-box">
                         <h1 class="main-title">STUDIOMURENA.NET</h1>
                     </div>
-
                     <div class="sub-title">A SPECIAL JOURNEY WITH FRIENDS</div>
                     <div class="details-text">18.06.2026</div>
-                    <div class="details-text" style="margin-bottom: 10px;">CIRCOLO MAGNOLIA</div>
-
-                    <button class="btn-ok">OK</button>
+                    <div class="details-text">CIRCOLO MAGNOLIA</div>
+                    <div style="margin-top:15px; border:2px solid; border-color:#fff #555 #555 #fff; display:inline-block; padding:5px 20px;">OK</div>
                 </div>
             </div>
         </div>
